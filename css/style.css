@@ -32,7 +32,7 @@ button{font:inherit;color:inherit}
 .hero-bg{position:absolute;inset:-3%;background:url('../images/main_bath.webp') center center/cover no-repeat;transform:translateY(var(--para,0));will-change:transform}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,27,23,.55),rgba(23,27,23,.1)),linear-gradient(0deg,rgba(0,0,0,.35),transparent 50%)}
 .hero-copy{position:relative;z-index:2;text-align:center;padding:20px}
-.hero-logo{display:block;width:clamp(130px,12vw,210px);height:auto;margin:0 auto 24px;filter:brightness(0) invert(1) drop-shadow(0 2px 12px rgba(0,0,0,.22))}
+.hero-logo{display:block;width:clamp(220px, 20vw, 360px);height:auto;margin:0 auto 24px;filter:brightness(0) invert(1) drop-shadow(0 2px 12px rgba(0,0,0,.22))}
 .hero-copy>p,.eyebrow{font-size:10px;letter-spacing:.28em;color:var(--brown);text-transform:uppercase}
 .hero-copy>p{color:#e8e0d8}
 .hero h1{font-family:'Noto Serif KR',serif;font-size:clamp(40px,5.6vw,78px);font-weight:300;line-height:1.4;margin:22px 0}
