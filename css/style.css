@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+KR:wght@300;400;500&display=swap');
+/* ==================== 1. 전체 색상·글꼴 ====================
+   이 값만 바꾸면 사이트 전체 색상과 여백이 함께 변경됩니다.
+   --forest: 초록색 / --brown: 포인트색 / --pad: 좌우 여백 */
 :root{--ivory:#f5f2eb;--paper:#faf8f3;--ink:#272723;--muted:#77746d;--brown:#86664f;--forest:#596459;--dark:#292d2a;--line:#d6d0c5;--serif:'Cormorant Garamond','Noto Serif KR',serif;--sans:Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--pad:clamp(22px,6vw,96px)}
+/* ==================== 2. 기본 설정·로딩 화면 ==================== */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.75}
@@ -10,6 +14,8 @@ button{font:inherit;color:inherit}
 .loader{position:fixed;inset:0;background:var(--paper);z-index:300;display:grid;place-items:center;transition:.8s}
 .loader span{font-family:var(--serif);font-size:28px;letter-spacing:.18em}
 .loader.done{opacity:0;visibility:hidden}
+/* ==================== 3. 상단 메뉴 ====================
+   .logo img의 width를 바꾸면 좌측 상단 로고 크기가 변경됩니다. */
 .header{position:fixed;inset:0 0 auto;z-index:100;height:88px;padding:0 var(--pad);display:flex;align-items:center;color:white;transition:.4s}
 .header.solid{height:72px;background:rgba(245,242,235,.95);color:var(--ink);backdrop-filter:blur(12px);box-shadow:0 1px rgba(0,0,0,.08)}
 .logo{display:flex;align-items:center;white-space:nowrap}
@@ -18,11 +24,15 @@ button{font:inherit;color:inherit}
 .header nav{display:flex;gap:28px;margin:auto;font-size:12px;letter-spacing:.08em}
 .reserve{border:1px solid currentColor;padding:10px 20px;font-size:12px}
 .menu{display:none;border:0;background:none;text-transform:uppercase;letter-spacing:.1em}
+/* ==================== 4. 메인 노천탕 화면 ====================
+   메인사진 변경: images/main_bath.webp 파일을 같은 이름으로 교체합니다.
+   background-position의 center를 left/right로 바꾸면 사진 초점이 이동합니다.
+   .hero-logo의 width를 바꾸면 중앙 복골 로고 크기가 변경됩니다. */
 .hero{height:100svh;min-height:680px;position:relative;color:white;display:grid;place-items:center;overflow:hidden}
-.hero-bg{position:absolute;inset:-6%;transform:translateY(var(--para,0));min-height:auto}
+.hero-bg{position:absolute;inset:-3%;background:url('../images/main_bath.webp') center center/cover no-repeat;transform:translateY(var(--para,0));will-change:transform}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,27,23,.55),rgba(23,27,23,.1)),linear-gradient(0deg,rgba(0,0,0,.35),transparent 50%)}
 .hero-copy{position:relative;z-index:2;text-align:center;padding:20px}
-.hero-logo{display:block;width:clamp(190px,25vw,360px);height:auto;margin:0 auto 24px;filter:drop-shadow(0 2px 12px rgba(0,0,0,.18))}
+.hero-logo{display:block;width:clamp(130px,12vw,210px);height:auto;margin:0 auto 24px;filter:brightness(0) invert(1) drop-shadow(0 2px 12px rgba(0,0,0,.22))}
 .hero-copy>p,.eyebrow{font-size:10px;letter-spacing:.28em;color:var(--brown);text-transform:uppercase}
 .hero-copy>p{color:#e8e0d8}
 .hero h1{font-family:'Noto Serif KR',serif;font-size:clamp(40px,5.6vw,78px);font-weight:300;line-height:1.4;margin:22px 0}
@@ -32,12 +42,16 @@ button{font:inherit;color:inherit}
 .actions a:hover{background:white;color:var(--ink)}
 .scroll{position:absolute;bottom:30px;left:50%;z-index:2;font-size:9px;letter-spacing:.25em;writing-mode:vertical-rl}
 .scroll:after{content:'';display:block;width:1px;height:50px;background:white;margin:12px auto}
+/* ==================== 5. 공통 섹션·소개 ====================
+   .section의 첫 번째 값은 위아래 여백, --pad는 좌우 여백입니다. */
 .section{padding:clamp(95px,12vw,180px) var(--pad)}
 h2{font-family:var(--serif);font-size:clamp(48px,6vw,82px);font-weight:400;line-height:1.08;margin:16px 0 35px}
 .intro{text-align:center}
 .intro .lead{font-family:'Noto Serif KR';font-weight:300;line-height:2.2;color:#5d5d57}
 .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:75px}
 .section-head>p{max-width:360px;color:var(--muted);font-size:14px}
+/* ==================== 6. 노천탕 시설 소개 ====================
+   .visual의 height는 시설 사진 높이입니다. */
 .space{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:clamp(35px,7vw,110px);margin-bottom:150px}
 .space.reverse{grid-template-columns:.75fr 1.25fr}
 .space.reverse .visual{order:2}
@@ -56,6 +70,7 @@ dl div{display:flex;padding:12px 0;border-bottom:1px solid var(--line)}
 dt{width:100px;color:var(--muted);font-size:12px}
 dd{margin:0;font-size:13px}
 .line-link{display:inline-block;border-bottom:1px solid;margin-top:15px;padding-bottom:5px;font-size:12px}
+/* ==================== 7. 특징·갤러리·이용 절차 ==================== */
 .features{display:grid;grid-template-columns:repeat(4,1fr);background:var(--dark);color:#eee;padding:0 var(--pad)}
 .features div{min-height:330px;padding:50px 28px;border-right:1px solid #484b47;display:flex;flex-direction:column;justify-content:end}
 .features span{font-family:var(--serif);font-size:48px;color:#777d76}
@@ -72,11 +87,13 @@ dd{margin:0;font-size:13px}
 .steps b{font-family:var(--serif);font-size:36px;color:var(--brown);font-weight:400}
 .steps h3{font-family:'Noto Serif KR';font-weight:400}
 .steps p{font-size:13px;color:var(--muted)}
+/* ==================== 8. 요금표 ==================== */
 .table-wrap{overflow:auto}
 table{width:100%;border-collapse:collapse;min-width:720px}
 th,td{text-align:center;padding:22px 15px;border-bottom:1px solid var(--line);font-size:13px}
 th{background:#eae5dc;font-weight:500}
 .note{font-size:12px;color:var(--muted);margin-top:25px}
+/* ==================== 9. 이용안내·FAQ ==================== */
 .guide{display:grid;grid-template-columns:1fr 1fr;background:var(--paper)}
 .guide-photo{min-height:780px}
 .guide-copy{padding:clamp(70px,9vw,140px)}
@@ -86,6 +103,7 @@ th{background:#eae5dc;font-weight:500}
 .info-list details[open] summary:after,.faq-list details[open] summary:after{content:'−'}
 .info-list p,.faq-list p{color:var(--muted);font-size:13px;padding-right:40px}
 .faq{max-width:1050px;margin:auto}
+/* ==================== 10. 위치·예약·푸터 ==================== */
 .location{display:grid;grid-template-columns:.8fr 1.2fr;padding:120px var(--pad);gap:80px;background:#e7e3da}
 .location h2{font-size:55px}
 .location dl{display:grid;grid-template-columns:90px 1fr;gap:12px}
@@ -110,6 +128,8 @@ footer small{grid-column:2}
 .reveal{opacity:0;transform:translateY(30px);transition:1s}
 .reveal.in{opacity:1;transform:none}
 
+/* ==================== 11. 태블릿·모바일 반응형 ====================
+   900px 이하에서는 햄버거 메뉴, 600px 이하에서는 모바일 배치가 적용됩니다. */
 @media(max-width:900px){.header nav,.header .top{display:none}
 .menu{display:block;margin-left:auto;color:inherit}
 .header nav.open{display:flex;position:fixed;inset:0;background:var(--ivory);color:var(--ink);flex-direction:column;align-items:center;justify-content:center;font-size:18px;gap:26px}
