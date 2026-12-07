@@ -117,8 +117,8 @@ details[open] summary::after { content: "−"; }
 details p { color: #e1e5d7; padding: 0 28px 20px 0; font-size: 14px; line-height: 1.9; }
 
 .location { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(30px, 7vw, 130px); }
-.entrance { grid-column: 2; grid-row: 1; }
-.entrance img { width: 100%; height: auto; max-height: 540px; aspect-ratio: 1.2; object-fit: cover; object-position: 50% 53%; }
+.location-photo { grid-column: 2; grid-row: 1; }
+.location-photo img { width: 100%; height: auto; }
 .directions { grid-column: 1; grid-row: 1; }
 .directions p { margin: 19px 0 25px; color: var(--muted); }
 .directions-link { display: inline-flex; align-items: center; gap: 30px; padding: 12px 18px; background: var(--pine); color: var(--paper); font-size: 14px; }
@@ -177,8 +177,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .hero-link { grid-row: 2; margin: 0 var(--gutter) 0 0; gap: 8px; color: var(--ink); white-space: nowrap; }
   .location { grid-template-columns: 1fr; }
   .directions { grid-row: 1; }
-  .entrance { grid-column: 1; grid-row: 2; }
-  .entrance img { aspect-ratio: 1.05; }
+  .location-photo { grid-column: 1; grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
