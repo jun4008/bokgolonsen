@@ -1,70 +1,85 @@
-const $ = (selector, scope = document) => scope.querySelector(selector);
-const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#nav');
 
-// 첫 화면 로딩 문구를 자연스럽게 숨깁니다.
-window.addEventListener('load', () => {
-  setTimeout(() => $('.loader')?.classList.add('done'), 250);
+function closeMenu() {
+  nav.classList.remove('open');
+  menu.setAttribute('aria-expanded', 'false');
+}
+
+menu.addEventListener('click', () => {
+  const isOpen = nav.classList.toggle('open');
+  menu.setAttribute('aria-expanded', String(isOpen));
 });
 
-// 스크롤하면 상단 메뉴 배경, 맨 위 버튼, 메인 사진 시차 효과가 적용됩니다.
-const header = $('.header');
-const topButton = $('.top-btn');
-
-window.addEventListener('scroll', () => {
-  header?.classList.toggle('solid', window.scrollY > 40);
-  topButton?.classList.toggle('show', window.scrollY > 600);
-  document.documentElement.style.setProperty(
-    '--para',
-    `${Math.min(window.scrollY * 0.14, 90)}px`,
-  );
-}, { passive: true });
-
-// 모바일 햄버거 메뉴입니다.
-$('.menu')?.addEventListener('click', (event) => {
-  const nav = $('#nav');
-  nav.classList.toggle('open');
-  event.currentTarget.setAttribute('aria-expanded', nav.classList.contains('open'));
-});
-
-$$('#nav a').forEach((link) => {
-  link.addEventListener('click', () => $('#nav').classList.remove('open'));
-});
-
-topButton?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-// 화면에 들어온 콘텐츠가 천천히 나타납니다.
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) entry.target.classList.add('in');
-  });
-}, { threshold: 0.12 });
-
-$$('.reveal').forEach((element) => observer.observe(element));
-
-// 갤러리 사진을 클릭하면 큰 이미지로 보여줍니다.
-const lightbox = $('.lightbox');
-const lightboxImage = $('.lightbox > img');
-
-$$('[data-lightbox]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const image = $('img', button);
-    if (image && lightboxImage) {
-      lightboxImage.src = image.src;
-      lightboxImage.alt = image.alt;
-    }
-    lightbox?.classList.add('show');
-    lightbox?.setAttribute('aria-hidden', 'false');
-  });
-});
-
-$('.lightbox button')?.addEventListener('click', () => {
-  lightbox?.classList.remove('show');
-  lightbox?.setAttribute('aria-hidden', 'true');
-});
+nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+document.querySelector('.header .logo').addEventListener('click', closeMenu);
 
 window.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    lightbox?.classList.remove('show');
-    $('#nav')?.classList.remove('open');
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    closeMenu();
+    menu.focus();
   }
+});
+
+const album = document.querySelector('#album');
+const photos = Array.from(album.querySelectorAll('[data-lightbox]'));
+const previous = document.querySelector('.album-prev');
+const next = document.querySelector('.album-next');
+const controls = document.querySelector('.album-controls');
+
+function updateAlbumControls() {
+  previous.disabled = album.scrollLeft <= 1;
+  next.disabled = album.scrollLeft + album.clientWidth >= album.scrollWidth - 1;
+}
+
+function scrollPhoto(direction) {
+  const first = photos[0].getBoundingClientRect();
+  const second = photos[1].getBoundingClientRect();
+  album.scrollBy({ left: direction * (second.left - first.left) });
+}
+
+if (photos.length > 1) {
+  controls.hidden = false;
+  previous.addEventListener('click', () => scrollPhoto(-1));
+  next.addEventListener('click', () => scrollPhoto(1));
+  album.addEventListener('scroll', updateAlbumControls, { passive: true });
+  new ResizeObserver(updateAlbumControls).observe(album);
+  updateAlbumControls();
+}
+
+const lightbox = document.querySelector('.lightbox');
+const lightboxImage = lightbox.querySelector('img');
+const caption = lightbox.querySelector('.lightbox-caption');
+let activePhoto = 0;
+
+function showPhoto(index) {
+  activePhoto = (index + photos.length) % photos.length;
+  const photo = photos[activePhoto];
+  const image = photo.querySelector('img');
+  lightboxImage.src = image.currentSrc || image.src;
+  lightboxImage.alt = image.alt;
+  const title = photo.closest('figure').querySelector('figcaption').textContent;
+  caption.textContent = `${activePhoto + 1} / ${photos.length} · ${title}`;
+}
+
+photos.forEach((photo, index) => {
+  photo.addEventListener('click', () => {
+    showPhoto(index);
+    lightbox.showModal();
+  });
+});
+
+lightbox.querySelector('.lightbox-prev').addEventListener('click', () => showPhoto(activePhoto - 1));
+lightbox.querySelector('.lightbox-next').addEventListener('click', () => showPhoto(activePhoto + 1));
+lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+
+lightbox.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showPhoto(activePhoto + (event.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+
+lightbox.addEventListener('click', (event) => {
+  if (event.target === lightbox) lightbox.close();
 });
