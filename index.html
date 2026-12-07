@@ -17,11 +17,11 @@
     </a>
     <nav id="nav" aria-label="주 메뉴">
       <a href="#gallery">노천탕</a>
-      <a href="#price">이용요금</a>
+      <a href="rates.html">이용요금</a>
       <a href="#guide">이용안내</a>
       <a href="#location">오시는 길</a>
     </nav>
-    <a class="map-link" href="https://maps.app.goo.gl/fbvfLbFCpZx3HWJx6">지도에서 보기 <span aria-hidden="true">↗</span></a>
+    <a class="header-call" href="tel:01077694008">전화 예약 <span aria-hidden="true">↗</span></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
   </header>
 
@@ -32,100 +32,26 @@
         <p>예약한 한 팀만 사용하는<br>자연석 노천탕입니다.</p>
         <a class="hero-link" href="#gallery">탕 둘러보기 <span aria-hidden="true">↓</span></a>
       </div>
-      <img class="hero-image" src="images/stone-bath-dusk.webp" alt="해 질 무렵 나무 담장과 자연석 사이에 등불이 켜진 복골 노천탕" width="1920" height="1440" fetchpriority="high">
-    </section>
-
-    <section class="rates" id="price" aria-labelledby="price-title">
-      <div class="rates-inner">
-        <div>
-          <h2 id="price-title">이용요금</h2>
-          <p>한 팀 기준 · 2시간</p>
-        </div>
-        <dl class="rate-list">
-          <div class="rate"><dt>2인 이용</dt><dd><strong>50,000</strong>원</dd></div>
-          <div class="rate"><dt>4인 이용</dt><dd><strong>80,000</strong>원</dd></div>
-        </dl>
-      </div>
+      <img class="hero-image" src="images/stone-lanterns.webp" alt="" width="1400" height="1050" fetchpriority="high">
     </section>
 
     <section class="gallery section" id="gallery" aria-labelledby="gallery-title">
-      <div class="gallery-heading" id="spaces">
-        <h2 id="gallery-title">노천탕 사진</h2>
-        <div class="album-controls" hidden>
-          <button type="button" class="album-prev" aria-label="이전 사진으로 스크롤" aria-controls="album">←</button>
-          <button type="button" class="album-next" aria-label="다음 사진으로 스크롤" aria-controls="album">→</button>
-        </div>
-      </div>
-      <div class="gallery-grid" id="album" role="region" aria-labelledby="gallery-title" tabindex="0">
-        <figure>
-          <button type="button" class="gallery-item" data-lightbox aria-label="대나무 곁의 등불 사진 확대">
-            <img src="images/bamboo-lanterns.webp" alt="대나무를 비추는 두 등불이 잔잔한 탕에 비치는 모습" width="1400" height="1050" loading="lazy">
-            <span aria-hidden="true">＋</span>
-          </button>
-          <figcaption>대나무 곁의 등불</figcaption>
-        </figure>
-        <figure>
-          <button type="button" class="gallery-item" data-lightbox aria-label="자연석으로 두른 탕 사진 확대">
-            <img src="images/garden-bath.webp" alt="돌 바닥이 비치는 노천탕과 나무 담장" width="1400" height="1050" loading="lazy">
-            <span aria-hidden="true">＋</span>
-          </button>
-          <figcaption>자연석으로 두른 탕</figcaption>
-        </figure>
-        <figure>
-          <button type="button" class="gallery-item" data-lightbox aria-label="복골 입구 사진 확대">
-            <img src="images/entrance-curtain.webp" alt="복골 이름을 새긴 천이 드리워진 나무 대문" width="1200" height="1600" loading="lazy">
-            <span aria-hidden="true">＋</span>
-          </button>
-          <figcaption>복골 입구</figcaption>
-        </figure>
-        <figure>
-          <button type="button" class="gallery-item" data-lightbox aria-label="해 질 무렵의 노천탕 사진 확대">
-            <img src="images/tiled-bath.webp" alt="저녁 하늘 아래 마당에 자리한 푸른 타일 탕" width="1400" height="1050" loading="lazy">
-            <span aria-hidden="true">＋</span>
-          </button>
-          <figcaption>해 질 무렵의 노천탕</figcaption>
-        </figure>
-        <figure>
-          <button type="button" class="gallery-item" data-lightbox aria-label="돌 사이의 불빛 사진 확대">
-            <img src="images/stone-lanterns.webp" alt="바위 사이에서 물가를 비추는 작은 사각 등" width="1400" height="1050" loading="lazy">
-            <span aria-hidden="true">＋</span>
-          </button>
-          <figcaption>돌 사이의 불빛</figcaption>
-        </figure>
+      <h2 id="gallery-title">노천탕 둘러보기</h2>
+      <p class="gallery-intro">복골에서 예약할 수 있는 두 곳의 노천탕입니다.</p>
+      <div class="gallery-grid">
         <figure>
           <button type="button" class="gallery-item" data-lightbox aria-label="대나무 사이 노천탕 사진 확대">
-            <img src="images/bath-bamboo.webp" alt="대나무와 자연석 사이에서 김이 오르는 탕" width="1500" height="2000" loading="lazy">
+            <img src="images/bath-bamboo.webp" alt="대나무와 자연석 사이에서 김이 오르는 노천탕" width="1500" height="2000" loading="lazy">
             <span aria-hidden="true">＋</span>
           </button>
           <figcaption>대나무 사이 노천탕</figcaption>
         </figure>
         <figure>
-          <button type="button" class="gallery-item" data-lightbox aria-label="마당에서 본 노천탕 사진 확대">
-            <img src="images/courtyard-bath.webp" alt="처마 아래에서 내려다본 돌탕과 나무 담장" width="1400" height="1050" loading="lazy">
+          <button type="button" class="gallery-item" data-lightbox aria-label="나무 지붕 아래 노천탕 사진 확대">
+            <img src="images/bath-stone.webp" alt="나무 지붕 아래 큰 바위와 푸른 타일이 보이는 노천탕" width="1500" height="2000" loading="lazy">
             <span aria-hidden="true">＋</span>
           </button>
-          <figcaption>마당에서 본 노천탕</figcaption>
-        </figure>
-        <figure>
-          <button type="button" class="gallery-item" data-lightbox aria-label="저녁의 탕 입구 사진 확대">
-            <img src="images/evening-path.webp" alt="어둑해진 나무 건물 곁 등불이 밝혀진 노천탕" width="1400" height="1050" loading="lazy">
-            <span aria-hidden="true">＋</span>
-          </button>
-          <figcaption>저녁의 탕 입구</figcaption>
-        </figure>
-        <figure>
-          <button type="button" class="gallery-item" data-lightbox aria-label="나무 지붕 아래 사진 확대">
-            <img src="images/bath-stone.webp" alt="나무 지붕 아래 푸른 타일과 큰 바위가 둘러싼 탕" width="1500" height="2000" loading="lazy">
-            <span aria-hidden="true">＋</span>
-          </button>
-          <figcaption>나무 지붕 아래</figcaption>
-        </figure>
-        <figure>
-          <button type="button" class="gallery-item" data-lightbox aria-label="담장 아래 돌탕 사진 확대">
-            <img src="images/stone-bath-dusk.webp" alt="나무 담장 아래 따뜻한 불빛이 닿은 자연석 노천탕" width="1920" height="1440" loading="lazy">
-            <span aria-hidden="true">＋</span>
-          </button>
-          <figcaption>담장 아래 돌탕</figcaption>
+          <figcaption>나무 지붕 아래 노천탕</figcaption>
         </figure>
       </div>
     </section>
@@ -136,11 +62,12 @@
         <div class="guide-list" id="faq">
           <details open>
             <summary>운영시간과 예약</summary>
-            <p>오전 10시부터 오후 10시까지 운영합니다. 기본 이용시간은 2시간이며 숙박 없이 이용하는 노천탕입니다. 방문 전 예약을 권장합니다. 당일 예약은 빈 시간이 있을 때 가능합니다.</p>
+            <p>오전 10시부터 오후 10시까지 운영합니다. 기본 이용시간은 2시간이며 숙박 없이 이용하는 노천탕입니다.</p>
+            <p>예약은 <a class="guide-call" href="tel:01077694008">010-7769-4008</a>로 전화해 주세요. 당일 예약은 빈 시간이 있을 때 가능합니다.</p>
           </details>
           <details>
             <summary>시설과 준비물</summary>
-            <p>샤워실과 탈의 공간은 팀별로 사용합니다. 수건, 샴푸, 컨디셔너, 바디워시, 드라이어가 준비돼 있습니다. 주차는 공간별로 한 대까지 무료입니다.</p>
+            <p>샤워실과 탈의 공간은 팀별로 사용합니다. 수건, 샴푸, 컨디셔너, 바디워시, 드라이어가 준비돼 있습니다.</p>
           </details>
           <details>
             <summary>입욕 시 주의사항</summary>
@@ -164,8 +91,8 @@
       </figure>
       <div class="directions">
         <h2 id="location-title">오시는 길</h2>
-        <p>사진 속 천이 걸린 곳이 복골 입구입니다.<br>찾아오는 길은 구글 지도에서 확인하세요.</p>
-        <a class="directions-link" href="https://maps.app.goo.gl/fbvfLbFCpZx3HWJx6">복골 위치 보기 <span aria-hidden="true">↗</span></a>
+        <p>복골온천 주차장에 주차해 주세요.</p>
+        <a class="directions-link" href="https://map.naver.com/p/entry/place/1225163689?lng=128.5655115&amp;lat=38.1425691&amp;placePath=%2Fhome&amp;entry=plt&amp;searchType=place">네이버지도에서 길찾기 <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
