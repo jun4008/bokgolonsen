@@ -1,13 +1,3 @@
-/* Google Fonts title subset. The full license is in fonts/OFL.txt. */
-@font-face {
-  font-family: "Nanum Brush Script";
-  src: url("fonts/nanum-brush-title.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  unicode-range: U+ACE8, U+B178, U+BCF5, U+C628, U+CC9C, U+D0D5;
-}
-
 :root {
   --paper: #f7f4ec;
   --ink: #2c302d;
@@ -73,18 +63,9 @@ h2 { font-size: clamp(28px, 3.5vw, 48px); }
   color: #f8f4e7;
   text-align: center;
 }
-.hero h1 {
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  font-family: "Nanum Brush Script", "Gungsuh", "궁서", serif;
-  font-size: clamp(69px, min(7.2vw, 9.8svh), 110px);
-  font-weight: 400;
-  letter-spacing: -.035em;
-  line-height: .9;
-}
-/* Center the brush lettering optically in the two vertical columns. */
-.hero h1 span { display: block; position: relative; left: .3em; }
-.hero h1 span + span { margin-inline-start: .965em; }
+/* EBS 주시경체 M으로 조판한 제목과 화면 낭독기용 텍스트 */
+.hero h1 img { width: clamp(116px, min(11.6vw, 17.5svh), 183px); height: auto; }
+.hero h1 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hero-copy p { margin-top: clamp(25px, 3vw, 48px); font-size: 15px; line-height: 1.95; }
 .hero-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 23px; margin-top: 20px; padding-block: 6px; border-bottom: 1px solid currentColor; font-size: 14px; }
 .hero-image { width: 100%; height: clamp(500px, 66svh, 740px); min-height: 100%; object-fit: cover; object-position: 56% 58%; }
@@ -183,9 +164,9 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .hero h1 {
     position: absolute; top: 0; left: var(--gutter);
     padding: 16px 9px 13px; background: #303c39f7;
-    color: #fff9eb; font-size: clamp(43px, 11.4vw, 57px);
     border-top: 2px solid #aaa58e;
   }
+  .hero h1 img { width: clamp(76px, 20vw, 100px); }
   .hero-copy p { grid-row: 2; margin: 0; padding: 19px 0 16px var(--gutter); color: var(--ink); text-align: left; line-height: 1.6; font-size: 14px; }
   .hero-link { grid-row: 2; margin: 0 var(--gutter) 0 0; gap: 8px; color: var(--ink); white-space: nowrap; }
   .location { grid-template-columns: 1fr; }
