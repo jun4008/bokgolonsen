@@ -65,7 +65,7 @@ h2 { font-size: clamp(28px, 3.5vw, 48px); }
 }
 /* EBS 주시경체 M으로 조판한 제목과 화면 낭독기용 텍스트 */
 .hero h1 img { width: clamp(116px, min(11.6vw, 17.5svh), 183px); height: auto; }
-.hero h1 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hero h1 span, .bath-name span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hero-copy p { margin-top: clamp(25px, 3vw, 48px); font-size: 15px; line-height: 1.95; }
 .hero-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 23px; margin-top: 20px; padding-block: 6px; border-bottom: 1px solid currentColor; font-size: 14px; }
 .hero-image { width: 100%; height: clamp(500px, 66svh, 740px); min-height: 100%; object-fit: cover; object-position: 56% 58%; }
@@ -98,7 +98,9 @@ h2 { font-size: clamp(28px, 3.5vw, 48px); }
 .gallery-item:hover img { transform: scale(1.025); }
 .gallery-item span { position: absolute; right: 10px; bottom: 10px; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #ffffff90; background: #252d27be; color: white; }
 .gallery-item:focus-visible { outline-offset: -4px; outline-color: #fff; }
-figcaption { margin-top: 11px; font-size: clamp(14px, 1.6vw, 20px); }
+figcaption { margin-top: 11px; }
+.bath-name { display: inline-block; vertical-align: middle; }
+.bath-name img { width: auto; height: clamp(25px, 2.35vw, 34px); }
 
 .guide { color: #faf5e8; background: var(--pine); }
 .guide-inner { display: grid; grid-template-columns: 1fr 1.65fr; gap: clamp(22px, 5vw, 90px); }
@@ -138,9 +140,10 @@ footer > a:last-child { margin-left: auto; }
 .lightbox::backdrop { background: #101511f5; }
 .lightbox button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid #ffffff70; background: transparent; color: white; font-size: 20px; line-height: 1; }
 .lightbox .lightbox-close { position: absolute; top: 7px; right: 16px; font-size: 27px; }
-.lightbox img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.lightbox > img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 .lightbox-controls { display: flex; align-items: center; justify-content: space-between; gap: 15px; width: min(100%, 390px); }
-.lightbox-caption { text-align: center; font-size: 14px; }
+.lightbox-caption { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.lightbox-caption .bath-name img { height: 24px; filter: brightness(0) invert(1); }
 body:has(.lightbox[open]) { overflow: hidden; }
 
 @media (max-width: 740px) {

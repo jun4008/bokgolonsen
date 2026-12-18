@@ -24,7 +24,7 @@ window.addEventListener('keydown', (event) => {
 const lightbox = document.querySelector('.lightbox');
 if (lightbox) {
   const photos = Array.from(document.querySelectorAll('[data-lightbox]'));
-  const lightboxImage = lightbox.querySelector('img');
+  const lightboxImage = lightbox.querySelector(':scope > img');
   const caption = lightbox.querySelector('.lightbox-caption');
   let activePhoto = 0;
 
@@ -34,8 +34,8 @@ if (lightbox) {
     const image = photo.querySelector('img');
     lightboxImage.src = image.currentSrc || image.src;
     lightboxImage.alt = image.alt;
-    const title = photo.closest('figure').querySelector('figcaption').textContent;
-    caption.textContent = `${activePhoto + 1} / ${photos.length} · ${title}`;
+    const title = photo.closest('figure').querySelector('.bath-name');
+    caption.replaceChildren(`${activePhoto + 1} / ${photos.length} · `, title.cloneNode(true));
   }
 
   photos.forEach((photo, index) => {
