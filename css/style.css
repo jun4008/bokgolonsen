@@ -1,3 +1,13 @@
+/* Google Fonts title subset. The full license is in fonts/OFL.txt. */
+@font-face {
+  font-family: "Nanum Brush Script";
+  src: url("fonts/nanum-brush-title.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+ACE8, U+B178, U+BCF5, U+C628, U+CC9C, U+D0D5;
+}
+
 :root {
   --paper: #f7f4ec;
   --ink: #2c302d;
@@ -66,12 +76,15 @@ h2 { font-size: clamp(28px, 3.5vw, 48px); }
 .hero h1 {
   writing-mode: vertical-rl;
   text-orientation: upright;
-  font-size: clamp(48px, 4.7vw, 76px);
-  letter-spacing: .02em;
-  line-height: 1.08;
+  font-family: "Nanum Brush Script", "Gungsuh", "궁서", serif;
+  font-size: clamp(69px, min(7.2vw, 9.8svh), 110px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: .9;
 }
-.hero h1 span { display: block; }
-.hero h1 span + span { margin-inline-start: .64em; }
+/* Center the brush lettering optically in the two vertical columns. */
+.hero h1 span { display: block; position: relative; left: .3em; }
+.hero h1 span + span { margin-inline-start: .965em; }
 .hero-copy p { margin-top: clamp(25px, 3vw, 48px); font-size: 15px; line-height: 1.95; }
 .hero-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 23px; margin-top: 20px; padding-block: 6px; border-bottom: 1px solid currentColor; font-size: 14px; }
 .hero-image { width: 100%; height: clamp(500px, 66svh, 740px); min-height: 100%; object-fit: cover; object-position: 56% 58%; }
@@ -170,7 +183,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .hero h1 {
     position: absolute; top: 0; left: var(--gutter);
     padding: 16px 9px 13px; background: #303c39f7;
-    color: #fff9eb; font-size: clamp(29px, 7.2vw, 41px);
+    color: #fff9eb; font-size: clamp(43px, 11.4vw, 57px);
     border-top: 2px solid #aaa58e;
   }
   .hero-copy p { grid-row: 2; margin: 0; padding: 19px 0 16px var(--gutter); color: var(--ink); text-align: left; line-height: 1.6; font-size: 14px; }
